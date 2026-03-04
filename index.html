@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker Dashboard</h1>
+        <div class="t-b">
+            <button id="themeToggle">dark</button>
+            <span class="balance">balance:0 </span>
+        </div>
+    </header>
+    <div class="container-form">
+        <form action="" id="expenseform">
+            <article>
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" required placeholder="enter title"> 
+            </article>
+            <article>
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" name="amount" required placeholder="enter amount">
+            </article>
+            <article>
+                <label for="category">Category</label>
+                <select name="category" id="category">
+                    <option value="select" hidden>select</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Others"></option>
+                </select>
+            </article>
+            <article>
+                <label for="date">Date</label>
+                <input type="date" name="date" id="date">
+            </article>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+    <div class="expenseList">
+        <div class="card">
+             <div class="info">
+            <strong></strong> 
+            <span class="badge"></span><br>
+            Amount:  | Date:
+            </div>
+            <div class="actions">
+                <button class="editBtn">Edit</button>
+                <button class="deleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+    <div class="filters">
+            <span><button>All</button></span>
+            <span><button>Food</button></span>
+            <span><button>Travel</button></span>
+            <span><button>Bills</button></span>
+            <span><button>Shopping</button></span>
+            <span><button>Others</button></span>
+            <span><button>This month</button></span>
+            <span><button>Last 7 days</button></span>
+    </div>
+    <div class="statistics">
+        <p>Total Expenses</p>
+        <p>Total per category: Food ₹0, Travel ₹0, Bills ₹0, Shopping ₹0, Others ₹0</p>
+        <p>Highest Expense</p>
+        <p>Lowest Expense</p>
+        <p>Average Expense</p>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

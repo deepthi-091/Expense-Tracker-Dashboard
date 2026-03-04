@@ -1,0 +1,120 @@
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: lightyellow;
+    color: rgb(39, 38, 38);
+    font-size: clamp(1rem,2vh,2rem);
+}
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: dodgerblue;
+    color: white;
+}
+header h1{
+    margin: 0;
+}
+.t-b{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+}
+#themeToggle{
+    max-width: auto;
+}
+
+.balance{
+    font-weight: bold;
+    margin-left: 1rem;
+}
+.container-form{
+    padding: 1rem;
+    max-width: 700px;
+    margin: auto;
+}
+form{
+    background-color: white;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+article{
+    display: flex;
+    gap: 2em;
+}
+form input,select,button{
+    width: 100%;
+    padding: 1em;
+    border-radius: 2px;
+    background-color: lightgray;
+    border: none;
+}
+.expenseList{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax-width(220px,1fr));
+}
+.card{
+    /* max-width: 500px; */
+    background-color: white;
+    border-radius: 5px;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+}
+.card .info{
+    flex: 1;
+}
+.card .actions{
+    display: flex;
+    justify-content: space-between;
+}
+.card .actions button{
+
+    margin-left: 0.5em;
+}
+.filters {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    margin-left: 1rem;
+    border: 1px;
+    border-radius: 2px;
+   
+}
+.filters button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: lightcyan;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.statistics {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-top: 1rem;
+}
+.dark {
+    background: rgb(151, 144, 144);
+    color: white;
+}
+.dark header {
+    background: rgb(136, 127, 127);
+    color: white;
+}
+.dark form,body.dark .card,body.dark .statistics {
+    background: gray;
+    color: white
+}
+.dark .filters button {
+    background: gray;
+    color: white;
+} 
+
