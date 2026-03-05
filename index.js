@@ -104,30 +104,57 @@ function updateStatistics() {
     return;
   }
 
-  // Total
-  const total = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+let total=0;
+expenses.forEach((exp)=>{return total+=exp.amount});
 
-  //category-wise
-  const categories = { Food: 0, Travel: 0, Bills: 0, Shopping: 0, Others: 0 };
-  expenses.forEach(exp => {
-    if (categories[exp.category] !== undefined) {
-      categories[exp.category] += exp.amount;
+const categories={Food : 0,Travel:0,Bills:0,Shopping:0,Others:0};
+expenses.forEach((exp)=>{
+   if(categories[exp.category] !== undefined){
+    categories[exp.category] += exp.amount;   }
+})
+
+const amounts=[];
+expenses.forEach((exp)=>{return amounts.push(exp.amount)});
+let highestamount=-Infinity;
+amounts.forEach((amount)=>{
+    if(highestamount < amount){
+      highestamount=amount;
     }
-  });
+})
+let lowestamount=Infinity;
+amounts.forEach((amount)=>{
+    if(lowestamount > amount){
+      lowestamount=amount;
+    }
+})
 
-  // max,min
-  const amounts = expenses.map(exp => exp.amount);
-  const highest = Math.max(...amounts);
-  const lowest = Math.min(...amounts);
 
-  // average
-  const average = (total / expenses.length).toFixed(2);
+// average
+const average = (total / expenses.length).toFixed(2);
 
- 
-  document.getElementById("totalExpenses").textContent = `Total Expenses: ₹${total}`;
-  document.getElementById("categoryTotals").textContent =
-    `Total per category: Food ₹${categories.Food}, Travel ₹${categories.Travel}, Bills ₹${categories.Bills}, Shopping ₹${categories.Shopping}, Others ₹${categories.Others}`;
-  document.getElementById("highestExpense").textContent = `Highest Expense: ₹${highest}`;
-  document.getElementById("lowestExpense").textContent = `Lowest Expense: ₹${lowest}`;
-  document.getElementById("averageExpense").textContent = `Average Expense: ₹${average}`;
+
+document.getElementById("totalExpenses").textContent = `Total Expenses: ₹${total}`;
+document.getElementById("categoryTotals").textContent =
+`Total per category: Food ₹${categories.Food}, Travel ₹${categories.Travel}, Bills ₹${categories.Bills}, Shopping ₹${categories.Shopping}, Others ₹${categories.Others}`;
+document.getElementById("highestExpense").textContent = `Highest Expense: ₹${highestamount}`;
+document.getElementById("lowestExpense").textContent = `Lowest Expense: ₹${lowestamount}`;
+document.getElementById("averageExpense").textContent = `Average Expense: ₹${average}`;
 }
+
+// //filters
+
+// document.querySelectorAll(".filters button").forEach(btn =>{
+//   btn.addEventListener("click",()=>{
+//     document.querySelectorAll('.filters button').forEach(b.classList.remove(".active"));
+//     btn.classList.add(".active");
+//     const filter=btn.getAttribute("data-filter");
+//     let filteritems=expenses;
+//     if(filter == "All"){
+//       renderexpence(filteritems);
+//     }
+//     else if(filter == "Food"){
+      
+//     }
+    
+//   })
+// })
