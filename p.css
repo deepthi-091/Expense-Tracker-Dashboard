@@ -1,0 +1,237 @@
+/* Base Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    background-color: #F5F5F5;
+    color: #272727;
+    font-size: clamp(1rem, 2vh, 2rem);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #1E90FF;
+    color: white;
+}
+header h1 {
+    margin: 0;
+    text-align: center;
+}
+
+/* Balance + Theme Toggle */
+.t-b {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+}
+.balance {
+    font-weight: bold;
+    margin-left: 1rem;
+}
+
+/* Form Container */
+.container-form {
+    padding: 1rem;
+    max-width: 700px;
+    margin: auto;
+}
+form {
+    background-color: #FFFFFF;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+article {
+    display: flex;
+    gap: 2em;
+    align-items: center;
+}
+form input, select {
+    width: 100%;
+    padding: 1em;
+    border-radius: 4px;
+    background-color: #F0F0F0;
+    border: none;
+}
+
+/* Buttons */
+button {
+    background: #1E90FF;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-align: center;
+}
+button:hover {
+    background: #1565C0;
+}
+
+/* Expense Cards Grid */
+.expenseList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    justify-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Card Styling */
+.card {
+    min-width: 240px;
+    max-width: 320px;
+    min-height: 160px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.card strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #00796B;
+}
+.card .info {
+    font-size: 0.9rem;
+    color: #444;
+    margin-bottom: 0.5rem;
+}
+.card .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+.card .actions button {
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    margin: 1rem;
+    justify-content: center;
+}
+.filters button {
+    background: #E0F7FA;
+    color: #00796B;
+}
+.filters button:hover {
+    background: #B2EBF2;
+}
+
+/* Statistics Section */
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 2rem 1rem;
+}
+.statistics .stat {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.statistics .stat h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #00796B;
+}
+.statistics .stat p {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+}
+.badge.Food { background: #FF6347; }
+.badge.Travel { background: #87CEEB; }
+.badge.Bills { background: #708090; }
+.badge.Shopping { background: #9370DB; }
+.badge.Others { background: #DAA520; }
+
+/* Dark Mode */
+.dark {
+    background: #2C3E50;
+    color: #ECF0F1;
+}
+.dark header {
+    background: #34495E;
+}
+.dark form, body.dark .card, body.dark .statistics .stat {
+    background: #3C3C3C;
+    color: #ECF0F1;
+}
+.dark button {
+    background: #555;
+    color: #ECF0F1;
+}
+
+/* Error Messages */
+.error {
+    color: red;
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+/* Responsive */
+@media (max-width:768px){
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    .t-b {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+    article {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+    .expenseList {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .card {
+        width: 100%;
+        min-width: unset;
+        max-width: unset;
+        align-items: flex-start;
+    }
+    .card .actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
